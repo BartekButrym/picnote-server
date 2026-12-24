@@ -1,17 +1,21 @@
-import { IsIn, IsOptional, IsString, Length } from 'class-validator';
+import { IsIn, IsString, Length, ValidateIf } from 'class-validator';
+
+/** Unlike @IsOptional(), lets a field be omitted but not set to null */
+const IsOmittable = () =>
+  ValidateIf((_, value: unknown) => value !== undefined);
 
 export class UpdatePostDto {
-  @IsOptional()
+  @IsOmittable()
   @IsString()
   @Length(1, 200)
   title?: string;
 
-  @IsOptional()
+  @IsOmittable()
   @IsString()
   @Length(1, 5000)
   description?: string;
 
-  @IsOptional()
+  @IsOmittable()
   @IsIn(['image/jpeg', 'image/png', 'image/webp'])
   contentType?: string;
 }

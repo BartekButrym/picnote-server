@@ -1,2 +1,2 @@
 -- Custom SQL migration file, put your code below! --
-SELECT * FROM tabela_ktorej_nie_ma;
+ALTER TABLE "users" ADD COLUMN "broken_test" text NOT NULL;

@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.github
+.env*
+!.env.example
+lambdas
+coverage
+test
+*.md
+docker-compose.yml

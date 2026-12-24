@@ -1,0 +1,25 @@
+{
+  "name": "image-processor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/handler.ts --bundle --platform=node --format=esm --outfile=package/index.mjs --external:sharp --external:@aws-sdk/*",
+    "package": "cd package && npm init -y && npm i --os=linux --cpu=arm64 --libc=glibc sharp && tar -a -c -f ../function.zip *",
+    "deploy": "aws lambda update-function-code --function-name posts-image-processor-dev --zip-file fileb://function.zip"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@aws-sdk/client-sqs": "^3.1192.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.165",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

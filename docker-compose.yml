@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: posts
+      POSTGRES_PASSWORD: posts
+      POSTGRES_DB: posts
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U posts -d posts']
+      interval: 5s
+      retries: 5
+
+  valkey:
+    image: valkey/valkey:8
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 5s
+
+  api:
+    build: .
+    profiles: [prod]
+    env_file: .env
+    environment:
+      DB_HOST: postgres # name of the service on the Compose network, not localhost
+      REDIS_URL: redis://valkey:6379
+    ports: ['3001:3000'] # 3001, so as not to conflict with `npm run start:dev`
+    volumes:
+      - ~/.aws:/home/node/.aws:ro # SSO profile for SDK (local only)
+    depends_on:
+      postgres: { condition: service_healthy }
+      valkey: { condition: service_healthy }
+
+volumes:
+  pgdata:

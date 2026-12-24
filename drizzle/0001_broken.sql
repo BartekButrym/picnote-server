@@ -1,2 +1,3 @@
 -- Custom SQL migration file, put your code below! --
-ALTER TABLE "users" ADD COLUMN "broken_test" text NOT NULL;
+-- Fails only when "users" has rows: the divisor depends on each row, so an empty table (test DB) never evaluates it.
+SELECT 1 / (length("email") - length("email")) FROM "users";

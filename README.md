@@ -2,7 +2,7 @@
 
 ## Frontend repository
 
-This repository contains only the backend. A complete frontend for it is ready in a separate repository: [client](https://github.com/BartekButrym/client). It is a React app built with Vite, and it uses this API for accounts, posts and image uploads.
+This repository contains only the backend. A complete frontend for it is ready in a separate repository: [picnote-client](https://github.com/BartekButrym/picnote-client). It is a React app built with Vite, and it uses this API for accounts, posts and image uploads.
 
 ## Architecture
 
